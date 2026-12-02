@@ -17,7 +17,6 @@ int main()
     
     return 0;
 }
-
 int countTypes(int numCX, int numPX, int numCY, int numPY, int numG, int numM)
 {
     int X;
@@ -27,26 +26,22 @@ int countTypes(int numCX, int numPX, int numCY, int numPY, int numG, int numM)
     int provNum;
     // (numCX * X) + (numCY * Y) = numG
     // (numPX * X) + (numPY * Y) = numM
-    
     if (numCX > numPX)
     {
-        provNum = 0 - numCX;
-        b = numCY + (provNum * numPY);
-        c = provNum * numM;
-        Y = (numG + c) / b;
-        X = (numG - Y) / numCX;
+            provNum = 0 - numCX;
+            b = numCY + (provNum * numPY);
+            c = provNum * numM;
+            Y = (numG + c) / b;
+            X = (numM - Y) / numPX;
         
     }else if (numCX < numPX)
     {
         provNum = 0 - numPX;
-        b = numPY + (provNum * numCY);
+        b = (numCX * numPY) + (provNum * numCY);
         c = provNum * numG;
-        Y = (numM + c) / b;
-        X = (numG - Y) / numCX;
+        Y = ((numCX * numM) + c) / b;
+        X = (numG - (numCY * Y)) / numCX;
     }
-    
-    
-    cout << X << " " << Y << endl;
-    
-    return 0;
+  cout << X << " " << Y << endl;
+  return 0;
 }
